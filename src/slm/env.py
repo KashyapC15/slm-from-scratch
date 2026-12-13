@@ -52,8 +52,9 @@ def seed_everything(seed: int) -> None:
 
 def pick_device_and_dtype() -> tuple[torch.device, torch.dtype]:
     if torch.cuda.is_available():
-        # T4 has no bf16 support -> fp16 + GradScaler. A100/L4 -> bf16.
-        dtype = torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16
+        # T4 only emulates bf16 (slow) -> fp16 + GradScaler. A100/L4 -> native bf16.
+        native_bf16 = torch.cuda.is_bf16_supported(including_emulation=False)
+        dtype = torch.bfloat16 if native_bf16 else torch.float16
         torch.backends.cuda.matmul.allow_tf32 = True
         torch.backends.cudnn.allow_tf32 = True
         return torch.device("cuda"), dtype
