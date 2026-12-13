@@ -1,0 +1,23 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+
+# Large artifacts live on Google Drive, never in git
+artifacts/
+.scratch/
+data/
+checkpoints/
+*.pt
+*.bin
+*.safetensors
+*.npy
+*.arrow
+
+# Notebooks
+.ipynb_checkpoints/
+
+# Secrets
+.env
