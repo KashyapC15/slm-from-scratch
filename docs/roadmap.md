@@ -16,6 +16,6 @@ Every phase ends with an exit check. Don't start the next phase until the curren
 ## Colab constraints that shape the design
 
 - **Sessions die.** Free Colab disconnects after idle time and caps session length. Save checkpoints to Drive every N steps, and make training resumable from the start (Phase 5).
-- **T4 GPU (16 GB, no bf16).** Train in fp16 with `GradScaler`. Target size: about 10–30M parameters.
+- **T4 GPU (16 GB, no bf16).** Train in fp16 with `GradScaler`. Target size: about 5–10M parameters (currently 6.9M).
 - **Drive I/O is slow.** Copy dataset shards to `/content/work` at the start of each session; read from there.
 - **Code lives in git, not in notebooks.** Notebooks clone the repo, `pip install -e .`, and call functions from `src/slm`.

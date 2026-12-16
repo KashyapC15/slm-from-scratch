@@ -23,10 +23,10 @@ IGNORE_INDEX = -100  # target positions with this value do not count towards the
 class ModelConfig:
     vocab_size: int = 8192
     context: int = 512      # longest sequence the model can see
-    d_model: int = 384
+    d_model: int = 256
     n_layers: int = 6
-    n_heads: int = 6
-    d_ff: int = 1024        # about 8/3 * d_model: SwiGLU has three matrices, not two
+    n_heads: int = 4
+    d_ff: int = 704         # about 8/3 * d_model: SwiGLU has three matrices, not two
     dropout: float = 0.0
     rope_base: float = 10_000.0
 

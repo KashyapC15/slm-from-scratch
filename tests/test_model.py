@@ -25,8 +25,8 @@ def test_param_count_matches_formula(model):
 
 
 def test_shipped_config_is_in_target_range():
-    cfg = ModelConfig.from_json(Path(__file__).parents[1] / "configs" / "model-14m.json")
-    assert GPT(cfg).num_params() == cfg.num_params() == 13_767_552
+    cfg = ModelConfig.from_json(Path(__file__).parents[1] / "configs" / "model-7m.json")
+    assert GPT(cfg).num_params() == cfg.num_params() == 6_917_376
     assert ModelConfig(**cfg.to_dict()) == cfg
 
 
